@@ -1,56 +1,62 @@
 <!DOCTYPE html>
-
-<html>
-
-<body>
-
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouBored — Board</title>
+    <link rel="stylesheet" href="styling/retro.css">
+</head>
     <header>
-        <h1>
-        YouBored
-        </h1>
-        <span>
+        <nav>
+            <h1><a href="index.html">YouBored</a></h1>
             <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="board.html">You're board</a></li>
                 <li>
-                    Home <!-- will link to root page -->
-                </li>
- 
-                <li>
-                    You're board  <!-- a users page, will contain both blog and pin board -->
-                </li>
-                <li>
-                     <details>
-                        <summary>
-                             They're board
-                        </summary>
-                        <!-- dropdown to friends, trending and search -->
-                        <input type="button" id="friends" value="Friends"/>
-                        <input type="button" id="trending" value="Trending"/>
-                        <input type="text" id="userNameForSearch" required minlength="6" maxlength="10"/>
-                        <input type="button" id="search" value="Search"/> <!-- TODO allows user to log in -->
-                     </details>
+                    <details>
+                        <summary>They're board</summary>
+                        <div class="details-panel">
+                          <input type="button" id="friends" value="Friends"/>
+                          <input type="button" id="trending" value="Trending"/>
+                          <input type="text" id="userNameForSearch" required minlength="6" maxlength="10"/>
+                          <input type="button" id="search" value="Search"/>
+                        </div>
+                    </details>
                 </li>
                 <li>
                     <details>
-                        <summary>
-                            Log in / Sign up <!-- this will need to change to an account button when user is logged in -->
-                        </summary>
+                        <summary>Log in / Sign up</summary>
+                        <div class="details-panel">
+                          <label for="userName">User name</label>
+                          <input type="text" id="userNameForLogin" required minlength="6" maxlength="10"/>
+                          <input type="password" id="userPassword" required minlength="6" maxlength="10"/>
+                          <input type="button" id="login" value="Log in"/>
+                          <input type="button" id="Sign up" value="Sign up"/>
+                        </div>
+                    </details>
+                </li>
+            </ul>
+        </nav>
+    </header>
+                        <div class="details-panel">
                         <label for="userName">User name</label>
                         <input type="text" id="userNameForLogin" required minlength="6" maxlength="10"/>
                         <input type="password" id="userPassword" required minlength="6" maxlength="10"/> 
                         <input type="button" id="login" value="Log in"/> <!-- TODO allows user to log in -->
                         <input type="button" id="Sign up" value="Sign up"/> <!-- TODO open sign up page -->  
+                        </div>
                     </details> 
                 </li>
             </ul>
         </span>
+        </navbar>
     </header>
 
-    latest blogposts will require me to have the md to html conversion simular to previous blog will include both trending and important posts.
     
-    <input type="button" id="makePost" value="Post"/>
-    <div>
+    <div class="blogspace">
+        latest blogposts will require me to have the md to html conversion simular to previous blog will include both trending and important posts.
+        <input type="button" id="makePost" value="Post"/>
         <div class="blogpost">
-            <span>profile picture,  user name</span>
+            <span> photo name</span>
             body of post ...
             images in post allow users to make html post for greater customization
             <input type="button" id="likeForPostId" value="like"/>
@@ -71,6 +77,7 @@
             </li>
         </ul>
     </footer>
+    <script src="../scripts/router.js"></script>
 </body>
 
 </html>
