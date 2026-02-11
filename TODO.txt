@@ -1,0 +1,21 @@
+----- Site Layout -----
+|Landing page
+|- search users
+|
+|- Blog
+|- uses markdown files simular to andrews blog
+|
+|- About Me
+|- basic bio section
+|
+|- You're board
+|-- a place where you can sign in and view / edit your collage - will require image uploads and text insertion - use gql api to send/ recieve images to database
+|
+|- They're board
+|-- a place where you have readonly access to users boards. Will require a search feature to find users by their name. can include a bio and collage board
+|
+|- Highlights
+
+Universal Features
+ - navbar including user search
+ - rotating highlights links ie post of the week and cool sites our users like

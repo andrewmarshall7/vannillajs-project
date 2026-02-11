@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html>
+
+<body>
+
+    <header>
+        <h1>
+        YouBored
+        </h1>
+        <span>
+            <ul>
+                <li>
+                    Home <!-- will link to root page -->
+                </li>
+ 
+                <li>
+                    You're board  <!-- a users page, will contain both blog and pin board -->
+                </li>
+                <li>
+                     <details>
+                        <summary>
+                             They're board
+                        </summary>
+                        <!-- dropdown to friends, trending and search -->
+                        <input type="button" id="friends" value="Friends"/>
+                        <input type="button" id="trending" value="Trending"/>
+                        <input type="text" id="userNameForSearch" required minlength="6" maxlength="10"/>
+                        <input type="button" id="search" value="Search"/> <!-- TODO allows user to log in -->
+                     </details>
+                </li>
+                <li>
+                    <details>
+                        <summary>
+                            Log in / Sign up <!-- this will need to change to an account button when user is logged in -->
+                        </summary>
+                        <label for="userName">User name</label>
+                        <input type="text" id="userNameForLogin" required minlength="6" maxlength="10"/>
+                        <input type="password" id="userPassword" required minlength="6" maxlength="10"/> 
+                        <input type="button" id="login" value="Log in"/> <!-- TODO allows user to log in -->
+                        <input type="button" id="Sign up" value="Sign up"/> <!-- TODO open sign up page -->  
+                    </details> 
+                </li>
+            </ul>
+        </span>
+    </header>
+
+    allow for reposting issues on the website, includes text box with file upload that will be emailed to me
+
+    <footer>
+        <ul>
+            <li>
+                <input type="button" id="about" value="About"/> <!-- will link to about page including the page details, get in touch with me -->
+            </li>
+            <li>
+                <input type="button" id="reportAnIssue" value="Report an issue"/> <!-- will link to about page including the page details, get in touch with me -->
+            </li>
+            <li>
+                <input type="button" id="suggestions" value="Suggestions for the site"/> <!-- will link to about page including the page details, get in touch with me -->
+            </li>
+        </ul>
+    </footer>
+</body>
+
+</html>
