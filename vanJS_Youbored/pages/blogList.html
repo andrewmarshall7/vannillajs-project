@@ -43,9 +43,18 @@
         </nav>
     </header>
 
-    this page will be a scrollable list of a user. if you are the user allow for making a blogpost, if not then read only access to a users posts.
+        <main>
+            <section id="trending">
+                <h2>Trending</h2>
+                <div id="trending-posts"></div>
+            </section>
+            <section id="blog-list">
+                <h2>All Blog Posts</h2>
+                <div id="posts"></div>
+            </section>
+        </main>
 
-    <footer>
+        <footer>
         <ul>
             <li>
                 <input type="button" id="about" value="About"/> <!-- will link to about page including the page details, get in touch with me -->
@@ -58,7 +67,35 @@
             </li>
         </ul>
     </footer>
-    <script src="../scripts/router.js"></script>
+        <script>
+        // fetch blog index and render links
+        (function(){
+            async function load(){
+                try{
+                    const res = await fetch('blogs/index.json', {cache: 'no-store'});
+                    const list = await res.json();
+                    const container = document.getElementById('posts');
+                    container.innerHTML = '';
+                    list.forEach(p=>{
+                        const el = document.createElement('div');
+                        el.className = 'blog-list-item';
+                        const a = document.createElement('a');
+                        a.href = `posts/${p.slug}`;
+                        a.textContent = p.title;
+                        el.appendChild(a);
+                        container.appendChild(el);
+                    });
+                }catch(e){
+                    console.error('Failed to load blog index', e);
+                    const container = document.getElementById('posts');
+                    container.textContent = 'No posts found.';
+                }
+            }
+            document.addEventListener('DOMContentLoaded', load);
+        })();
+        </script>
+        <script src="../scripts/blogList-loader.js"></script>
+        <script src="../scripts/router.js"></script>
 </body>
 
 </html>

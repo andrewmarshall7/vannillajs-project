@@ -5,6 +5,7 @@
     'about': 'about.html',
     'account': 'account.html',
     'blogList': 'blogList.html',
+    'trending': 'blogList.html#trending',
     'board': 'board.html',
     'reportAnIssue': 'report.html',
     'suggestions': 'suggestions.html'
@@ -52,9 +53,49 @@
     const footer = document.querySelector('footer');
     if (footer) document.body.insertBefore(frag, footer);
     else document.body.appendChild(frag);
+    // notify that new content was inserted
+    try {
+      const ev = new CustomEvent('content:loaded', { detail: {}});
+      document.dispatchEvent(ev);
+    } catch (e) {
+      // ignore
+    }
   }
 
   async function navigateTo(href, push = true) {
+    // support blog routes like "blog/<name>", "blogList/<name>", or "blogList.html/<name>"
+    const blogMatch = href.match(/(?:blogList|blog|posts)\/(.+)$/);
+    if (blogMatch) {
+      const name = blogMatch[1].replace(/\.md$/,'');
+      const template = 'blog.html';
+      try {
+        const tpl = await fetchPage(template);
+        const {nodes, title} = extractBodyFragment(tpl);
+        replaceContent(nodes);
+        if (title) document.title = title;
+        // fetch markdown
+        const mdPath = `blogs/${name}.md`;
+        try {
+          const md = await fetchPage(mdPath);
+          // ensure renderer is available
+          if (window.mdRenderer && document.getElementById('post')) {
+            document.getElementById('post').innerHTML = window.mdRenderer.render(md);
+          } else if (document.getElementById('post')) {
+            document.getElementById('post').textContent = md;
+          }
+        } catch (merr) {
+          console.error('Failed to load markdown', merr);
+          if (document.getElementById('post')) document.getElementById('post').innerHTML = '<p>Unable to load post.</p>';
+        }
+        if (push) history.pushState({href}, '', href);
+        return;
+      } catch (err) {
+        console.error('Router error loading blog template:', err);
+        window.location.href = href; // fallback
+        return;
+      }
+    }
+
     try {
       const text = await fetchPage(href);
       const {nodes, title} = extractBodyFragment(text);
@@ -81,8 +122,13 @@
       // support anchors
       if (el.tagName.toLowerCase() === 'a' && el.getAttribute('href')) {
         const href = el.getAttribute('href');
+        // handle blog links like blog/<name> or blogList/<name>
+        if ((/^(?:blogList|blog|posts)\//).test(href) && !href.startsWith('http')) {
+          e.preventDefault();
+          navigateTo(href);
+        }
         // only handle same-folder html links
-        if (href.endsWith('.html') && !href.startsWith('http')) {
+        else if (href.endsWith('.html') && !href.startsWith('http')) {
           e.preventDefault();
           navigateTo(href);
         }
@@ -102,8 +148,16 @@
       }
     });
     // initial load: ensure current path content is present
-    const initial = location.pathname.split('/').pop() || 'index.html';
-    history.replaceState({href: initial}, '', initial);
+    // detect blog-like direct urls
+    const loc = location.pathname;
+    const blogLoc = loc.match(/(?:blogList|blog|posts)\/([^\/]+)$/);
+    if (blogLoc) {
+      const href = `posts/${blogLoc[1]}`;
+      history.replaceState({href}, '', href);
+    } else {
+      const initial = location.pathname.split('/').pop() || 'index.html';
+      history.replaceState({href: initial}, '', initial);
+    }
   }
 
   // expose for manual use if needed
